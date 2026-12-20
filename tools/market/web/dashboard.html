@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>市场观察站 · Gator Guru</title>
+<style>@@dashboard.css@@</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="40" height="32" viewBox="0 0 49 36" aria-hidden="true"><path fill="#08745b" d="M1 8h11l5-7 9 7h20l-5 11H17l8 6h14l-4 7H18L1 18z"/><path fill="#ace7bc" d="m20 19 5 5 4-5 4 5 4-5"/><circle cx="18.6" cy="10.4" r="2.25" fill="white"/></svg>Gator Guru</div>
+<nav><a class="active" href="#top">市场总览</a><a href="#history">历史对照</a><a href="#notes">复盘记录</a></nav>
+<div class="right"><span class="offline"><i></i>本地数据</span><button class="plain" id="how"><b>?</b> 计算说明</button></div>
+</div></header>
+<main class="wrap" id="top">
+<div class="headline"><div><h1>市场总览</h1><p id="asof"></p></div>
+<div class="controls"><span class="picker"><button id="prev" aria-label="前一个交易日">‹</button><input id="day" type="date" aria-label="复盘交易日"><button id="next" aria-label="后一个交易日">›</button></span><button id="latest">最新交易日</button></div></div>
+<div id="notice" role="status"></div>
+<div id="cards"></div>
+<div class="mainrow">
+<section id="compare">
+<div class="row"><h2>走势对照</h2><div id="horizons" class="seg"><button data-n="5">5 日</button><button data-n="10">10 日</button><button data-n="20" class="active">20 日</button></div></div>
+<div id="legend"></div>
+<div class="plot" id="plot"><svg id="trend" role="img" aria-label="复盘日与相似日的累计涨跌对照"></svg><div id="tip" hidden></div></div>
+<div class="chartfoot"><span id="seriesNote"></span><button id="why" class="link">查看匹配依据 ↗</button></div>
+</section>
+<section id="signals">
+<div class="row"><h2>止跌五信号</h2><button class="link" id="detail">规则详情 ↗</button></div>
+<div id="summary"></div><div id="checks"></div><div id="ice"></div>
+</section>
+</div>
+<section id="history">
+<div class="row"><div><h2>历史相似行情</h2><p id="coverage"></p></div>
+<div class="controls"><select id="mode" aria-label="匹配模式"><option value="all">综合匹配</option><option value="price">只看趋势</option><option value="volume">加入成交额</option></select>
+<label><input type="checkbox" id="titled"> 有文章</label><button id="export"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>导出 CSV</button></div></div>
+<div class="tablebox"><table><thead><tr><th>相似日</th><th>标准化距离</th><th>前 20 日走势</th><th>后 5 日</th><th>后 10 日</th><th>后 20 日</th><th>当日文章</th></tr></thead><tbody id="matches"></tbody></table></div>
+<div id="stats"></div>
+</section>
+<section id="notes"><div class="row"><h2>复盘记录</h2><div class="controls" id="logFilters">
+<small id="logCount" role="status"></small>
+<select id="logMonth" aria-label="按月份筛选复盘"><option value="">全部月份</option></select>
+<select id="logKind" aria-label="按行情筛选复盘"><option value="all">全部行情</option><option value="broker">有券商涨停</option><option value="gaps">行情待核</option></select>
+<input type="search" id="logQuery" aria-label="搜索复盘日期或标题" placeholder="搜索日期或文章标题">
+</div></div><div id="log"></div></section>
+<footer><span>Gator Guru &nbsp; / &nbsp; 市场观察站</span><span>数据源为本地 WeStock 日线与收盘快照 · 仅作历史研究，不构成投资建议</span></footer>
+</main>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+<script id="payload" type="application/json">@@DATA@@</script>
+<script>@@similarity.js@@</script>
+<script>@@dashboard.js@@</script>
+</body></html>
